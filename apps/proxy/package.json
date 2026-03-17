@@ -1,0 +1,17 @@
+{
+  "name": "@guardian-mesh/proxy",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "serve": "tsx src/index.ts",
+    "demo": "tsx src/run-demo.ts",
+    "inspect": "tsx src/inspect-replay.ts"
+  },
+  "dependencies": {
+    "@guardian-mesh/agents": "file:../../packages/agents",
+    "@guardian-mesh/contracts": "file:../../packages/contracts",
+    "@guardian-mesh/replay": "file:../../packages/replay"
+  }
+}

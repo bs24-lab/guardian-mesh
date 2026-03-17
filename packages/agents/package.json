@@ -1,0 +1,12 @@
+{
+  "name": "@guardian-mesh/agents",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@guardian-mesh/contracts": "file:../contracts"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

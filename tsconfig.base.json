@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Node",
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "types": [
+      "node"
+    ],
+    "declaration": true,
+    "baseUrl": ".",
+    "paths": {
+      "@guardian-mesh/contracts": [
+        "packages/contracts/src/index.ts"
+      ],
+      "@guardian-mesh/agents": [
+        "packages/agents/src/index.ts"
+      ],
+      "@guardian-mesh/replay": [
+        "packages/replay/src/index.ts"
+      ],
+      "reactflow": [
+        "node_modules/reactflow/dist/esm/index.d.ts"
+      ]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+services:
+  proxy:
+    image: node:20-alpine
+    working_dir: /workspace
+    command:
+      - sh
+      - -lc
+      - echo "Guardian Mesh proxy scaffold only"; sleep infinity
+    volumes:
+      - .:/workspace
+
+  dashboard:
+    image: node:20-alpine
+    working_dir: /workspace
+    command:
+      - sh
+      - -lc
+      - echo "Guardian Mesh dashboard scaffold only"; sleep infinity
+    volumes:
+      - .:/workspace
+
+  opa:
+    image: openpolicyagent/opa:latest
+    command:
+      - run
+      - --server
+      - --addr=0.0.0.0:8181
+      - /policies
+    volumes:
+      - ./opa/policies:/policies:ro
+    ports:
+      - "8181:8181"
+
+  openclaw:
+    image: alpine:3.20
+    command:
+      - sh
+      - -lc
+      - echo "OpenClaw integration scaffold only"; sleep infinity

@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Generated frontend / package build output
+dist/
+build/
+.vite/
+*.tsbuildinfo
+
+# Local replay, preview, and research artifacts
+runtime/
+*.log
+
+# OS cruft
+.DS_Store
+Thumbs.db

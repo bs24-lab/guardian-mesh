@@ -1,0 +1,35 @@
+{
+  "name": "guardian-mesh",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "check": "tsc --noEmit -p tsconfig.json",
+    "proxy:dev": "npm --workspace @guardian-mesh/proxy run dev",
+    "proxy:serve": "npm --workspace @guardian-mesh/proxy run serve",
+    "dashboard:dev": "npm --workspace @guardian-mesh/dashboard run dev",
+    "dashboard:build": "npm --workspace @guardian-mesh/dashboard run build",
+    "dashboard:preview": "npm --workspace @guardian-mesh/dashboard run preview",
+    "opa:up": "docker compose up -d opa",
+    "opa:down": "docker compose stop opa",
+    "demo:prepare": "npm run opa:up && npm run demo:generate-samples",
+    "demo:dashboard": "npm run dashboard:dev",
+    "demo:preview": "npm run demo:prepare && npm run dashboard:build && npm run dashboard:preview",
+    "demo:openclaw": "npm run opa:up && npm run openclaw:local-example",
+    "demo:run": "tsx apps/proxy/src/run-demo.ts",
+    "demo:inspect": "tsx apps/proxy/src/inspect-replay.ts",
+    "demo:generate-samples": "tsx apps/proxy/src/generate-samples.ts",
+    "openclaw:local-example": "tsx integrations/openclaw/run-local-example.ts",
+    "openclaw:upstream:serve": "tsx integrations/openclaw/serve-mock-upstream.ts",
+    "openclaw:proxy:serve": "tsx integrations/openclaw/serve-local-proxy.ts",
+    "openclaw:proxy:test": "tsx integrations/openclaw/send-local-request.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}
